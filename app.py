@@ -111,6 +111,7 @@ cluster_labels = {
 
 clean_df["Segment"] = clean_df["Cluster"].map(cluster_labels)
 
+clean_df["Segment"] = clean_df["Cluster"].apply(lambda x: f"Cluster {x}")
 col1, col2 = st.columns(2)
 
 with col1:
