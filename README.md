@@ -161,10 +161,6 @@ Hierarchical clustering was implemented using Agglomerative Clustering.
 
 * Segment comparison
 
-### Dendrogram
-
-* Hierarchical cluster structure
-
 ### 3D Cluster Visualization
 
 * Interactive customer segmentation view
