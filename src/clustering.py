@@ -64,16 +64,3 @@ def apply_hierarchical(data, clusters=5):
     labels = model.fit_predict(data)
 
     return labels
-
-
-def create_dendrogram_data(data):
-    """
-    Generate linkage matrix for dendrogram.
-    """
-
-    linked = linkage(
-        data,
-        method="ward"
-    )
-
-    return linked

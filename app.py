@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
 
-from scipy.cluster.hierarchy import dendrogram
 
 from src.preprocessing import load_data
 from src.preprocessing import clean_data
@@ -15,7 +14,6 @@ from src.clustering import (
     apply_kmeans,
     calculate_silhouette,
     apply_hierarchical,
-    create_dendrogram_data
 )
 
 st.set_page_config(
@@ -101,17 +99,23 @@ st.header("Elbow Method & Cluster Segments")
 wcss = find_wcss(scaled_data)
 labels, model = apply_kmeans(scaled_data, num_clusters)
 clean_df["Cluster"] = labels
+
 cluster_labels = {
-    0: "Budget Customers",
-    1: "Premium Customers",
-    2: "Young High Spenders",
-    3: "Potential Loyal Customers",
-    4: "Balanced Customers"
+    0: "Customer Segment 1",
+    1: "Customer Segment 2",
+    2: "Customer Segment 3",
+    3: "Customer Segment 4",
+    4: "Customer Segment 5",
+    5: "Customer Segment 6",
+    6: "Customer Segment 7",
+    7: "Customer Segment 8",
+    8: "Customer Segment 9",
+    9: "Customer Segment 10"
 }
 
 clean_df["Segment"] = clean_df["Cluster"].map(cluster_labels)
 
-clean_df["Segment"] = clean_df["Cluster"].apply(lambda x: f"Cluster {x}")
+
 col1, col2 = st.columns(2)
 
 with col1:
@@ -213,18 +217,6 @@ with col2:
     fig4.tight_layout()
     st.pyplot(fig4, use_container_width=True)
 
-# DENDROGRAM
-st.header("Dendrogram")
-
-linked = create_dendrogram_data(scaled_data)
-
-fig5, ax5 = plt.subplots(figsize=(9, 3.5))
-dendrogram(linked, ax=ax5)
-ax5.set_title("Hierarchical Clustering Dendrogram")
-ax5.set_xlabel("Customers")
-ax5.set_ylabel("Distance")
-fig5.tight_layout()
-st.pyplot(fig5, use_container_width=True)
 
 # 3D VISUALIZATION
 st.header("Interactive 3D Customer Segmentation")

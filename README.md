@@ -120,9 +120,6 @@ Clustering quality was evaluated using the Silhouette Score.
 ## Hierarchical Clustering
 
 Hierarchical clustering was implemented using Agglomerative Clustering.
-
-A dendrogram was generated using Ward Linkage to visualize cluster formation and customer relationships.
-
 ---
 
 # Dashboard Features
