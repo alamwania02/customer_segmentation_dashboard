@@ -12,7 +12,7 @@ The dashboard enables users to explore customer groups, analyze spending pattern
 
 The objective of this project is to:
 
-* Perform customer segmentation using Unsupervised Machine Learning.
+* Apply Principal Component Analysis (PCA) for dimensionality reduction and visualization.
 * Identify meaningful customer groups based on customer demographics and spending behavior.
 * Compare K-Means Clustering and Hierarchical Clustering techniques.
 * Visualize customer segments through interactive dashboards.
@@ -107,6 +107,14 @@ Users can filter and inspect individual customer segments directly within the da
 
 K-Means was used to group customers into distinct segments.
 
+## Principal Component Analysis (PCA)
+
+Principal Component Analysis (PCA) was applied to reduce the scaled customer features into two principal components while preserving most of the dataset's variance. This enables clear two-dimensional visualization of customer segments and makes cluster separation easier to interpret.
+
+### Explained Variance
+
+The explained variance ratio was used to measure how much information from the original dataset is preserved by the principal components.
+
 ### Elbow Method
 
 The optimal number of clusters was determined using the Elbow Method by analyzing Within Cluster Sum of Squares (WCSS).
@@ -136,6 +144,14 @@ Hierarchical clustering was implemented using Agglomerative Clustering.
 ### Elbow Method Visualization
 
 * Optimal cluster selection
+
+### PCA Visualization
+
+* Two-dimensional visualization of customer segments using Principal Component Analysis
+
+### Explained Variance
+
+* Displays the percentage of variance preserved by the principal components
 
 ### K-Means Cluster Visualization
 

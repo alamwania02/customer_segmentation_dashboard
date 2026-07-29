@@ -14,6 +14,7 @@ from src.clustering import (
     apply_kmeans,
     calculate_silhouette,
     apply_hierarchical,
+    apply_pca,
 )
 
 st.set_page_config(
@@ -78,6 +79,7 @@ features = [
 ]
 
 scaled_data = scale_features(clean_df, features)
+pca_data, pca = apply_pca(scaled_data)
 
 # SIDEBAR
 st.sidebar.header("Dashboard Controls")
@@ -114,7 +116,12 @@ cluster_labels = {
 }
 
 clean_df["Segment"] = clean_df["Cluster"].map(cluster_labels)
+pca_df = pd.DataFrame(
+    pca_data,
+    columns=["PC1", "PC2"]
+)
 
+pca_df["Segment"] = clean_df["Segment"]
 
 col1, col2 = st.columns(2)
 
@@ -152,6 +159,28 @@ st.info(
     "The Silhouette Score measures how well-separated the customer segments are. "
     "Higher values indicate more distinct and meaningful clusters."
 )
+# PCA VISUALIZATION
+st.header("PCA Visualization")
+
+st.write(
+    f"Explained Variance: {pca.explained_variance_ratio_.sum() * 100:.2f}%"
+)
+
+fig5, ax5 = plt.subplots(figsize=(6,4))
+
+sns.scatterplot(
+    data=pca_df,
+    x="PC1",
+    y="PC2",
+    hue="Segment",
+    palette="Set2",
+    s=70,
+    ax=ax5
+)
+
+ax5.set_title("PCA Projection of Customer Segments")
+
+st.pyplot(fig5)
 
 # CLUSTER FILTER
 st.header("Interactive Cluster Filter")

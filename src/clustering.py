@@ -2,7 +2,7 @@ from sklearn.cluster import KMeans
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.metrics import silhouette_score
 from scipy.cluster.hierarchy import linkage
-
+from sklearn.decomposition import PCA
 
 def find_wcss(data):
     """
@@ -64,3 +64,14 @@ def apply_hierarchical(data, clusters=5):
     labels = model.fit_predict(data)
 
     return labels
+    
+def apply_pca(data, n_components=2):
+    """
+    Apply PCA for dimensionality reduction.
+    """
+
+    pca = PCA(n_components=n_components)
+
+    transformed_data = pca.fit_transform(data)
+
+    return transformed_data,pca
