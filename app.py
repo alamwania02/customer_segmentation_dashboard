@@ -166,7 +166,7 @@ st.write(
     f"Explained Variance: {pca.explained_variance_ratio_.sum() * 100:.2f}%"
 )
 
-fig5, ax5 = plt.subplots(figsize=(6,4))
+fig5, ax5 = plt.subplots(figsize=(8,3.5))
 
 sns.scatterplot(
     data=pca_df,
